@@ -38,6 +38,7 @@ export const renderLoginForAutorization = () => {
       .then((responseData) => {
         console.log(responseData);
         updateToken(responseData.user.token);
+        localStorage.setItem("userName", responseData.user.name);
         renderCommentsPage();
         getComments();
         commentBtnClick();

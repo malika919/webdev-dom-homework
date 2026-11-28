@@ -89,7 +89,14 @@ export const login = (login, password) => {
   }).then((response) => {
     if (!response.ok) {
       return response.json().then((err) => {
-        throw new Error(err);
+        if (response.status === 400) {
+          alert("Заполните корректно все поля");
+        }
+        if (err === "Failed to fetch") {
+          alert("Сервер упал, попробуйте позже");
+        } else {
+          throw new Error(err.error);
+        }
       });
     }
     return response.json();
@@ -107,7 +114,14 @@ export const registration = (login, name, password) => {
   }).then((response) => {
     if (!response.ok) {
       return response.json().then((err) => {
-        throw new Error(err);
+        if (response.status === 400) {
+          alert("Заполните корректно все поля");
+        }
+        if (err === "Failed to fetch") {
+          alert("Сервер упал, попробуйте позже");
+        } else {
+          throw new Error(err.error);
+        }
       });
     }
     return response.json();

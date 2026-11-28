@@ -5,7 +5,7 @@ import { isAuth } from "./api.js";
 
 export const renderCommentsPage = () => {
   const app = document.getElementById("app");
-  const savedName = localStorage.getItem("userName" || "");
+  const savedName = localStorage.getItem("userName") || "";
   const formLink = isAuth()
     ? ` <div class="add-form">
           <input value="${savedName}" type="text" class="add-form-name" placeholder="Введите ваше имя" / readonly>
